@@ -127,6 +127,44 @@
       .sticky-cta.visible { transform:translateY(0); }
       .sticky-cta .button { width:100%; }
     }
+  
+    .evers-story { align-items:start; display:grid; gap:clamp(1.25rem,4vw,3.75rem); grid-template-columns:1.05fr .95fr; }
+    .evers-story > img,.evers-gallery img { border-radius:18px; display:block; height:auto; width:100%; }
+    .evers-details { align-self:center; }
+    .evers-gallery { display:grid; gap:.85rem; grid-auto-columns:clamp(185px,24%,265px); grid-auto-flow:column; margin-top:1.5rem; overflow-x:auto; padding-bottom:.75rem; scroll-snap-type:x mandatory; }
+    .evers-gallery img { aspect-ratio:4 / 5; object-fit:cover; scroll-snap-align:start; }
+    .evers-gallery:focus-visible { outline:2px solid var(--copper); outline-offset:3px; }
+    .gallery-help { clip-path:inset(50%); height:1px; overflow:hidden; position:absolute; white-space:nowrap; width:1px; }
+    .case-study.companion-wedding { padding-top:3.75rem; }
+    .companion-wedding .container { border-top:1px solid rgba(184,115,51,.25); padding-top:3.75rem; }
+    .companion-wedding .photo-grid { grid-template-columns:repeat(4,minmax(0,1fr)); grid-auto-rows:clamp(145px,20vw,240px); grid-template-rows:none; margin:1.6rem 0; }
+    .companion-wedding .photo-grid img:first-child { grid-column:auto; grid-row:auto; }
+    .companion-wedding .story-copy { max-width:780px; }
+    @media (max-width:700px) {
+      .evers-story { grid-template-columns:1fr; }
+      .evers-gallery { grid-auto-columns:clamp(165px,64vw,240px); }
+    }
+    @media (max-width:620px) {
+      .case-study.companion-wedding,.companion-wedding .container { padding-top:2.25rem; }
+      .companion-wedding .photo-grid { grid-template-columns:1fr 1fr; grid-auto-rows:clamp(115px,36vw,215px); }
+    }
+  
+    .planning-pagination { display:none; }
+    @media (max-width:620px) {
+      .collaboration-grid.is-swipeable {
+        display:flex; gap:.85rem; overflow-x:auto; padding:0 0 .5rem;
+        scroll-snap-type:x mandatory; scrollbar-width:none;
+      }
+      .collaboration-grid.is-swipeable::-webkit-scrollbar { display:none; }
+      .collaboration-grid.is-swipeable .collaboration-step { flex:0 0 84%; min-width:0; scroll-snap-align:start; }
+      .planning-pagination.is-ready { align-items:center; display:flex; flex-direction:column; gap:.25rem; margin-top:.5rem; }
+      .planning-step-count { color:var(--navy); font-size:.8rem; font-weight:600; }
+      .planning-dots { display:flex; justify-content:center; }
+      .planning-dots button { align-items:center; background:transparent; border:0; cursor:pointer; display:flex; height:44px; justify-content:center; padding:0; width:44px; }
+      .planning-dots button::before { background:transparent; border:1px solid var(--copper); border-radius:50%; content:''; height:8px; width:8px; }
+      .planning-dots button[aria-current="step"]::before { background:var(--copper); }
+      .planning-dots button:focus-visible,.collaboration-grid.is-swipeable:focus-visible { outline:2px solid var(--navy); outline-offset:-2px; }
+    }
   </style>
   <script type="application/ld+json">
   {
@@ -145,9 +183,9 @@
       {
         "@type":"FAQPage",
         "mainEntity":[
-          {"@type":"Question","name":"What is the largest wedding 513Sips has booked?","acceptedAnswer":{"@type":"Answer","text":"The largest 513Sips wedding booking to date is for about 200 guests. The plan uses multiple bars and a larger team built around the venue layout, timeline and guest flow instead of forcing the wedding into a standard package."}},
-          {"@type":"Question","name":"How does 513Sips decide how many bartenders a wedding needs?","acceptedAnswer":{"@type":"Answer","text":"513Sips considers guest count, bar locations, menu, service hours and peak demand. A current 200-guest wedding plan uses four bartenders across three cocktail-hour service points and two reception bars."}},
-          {"@type":"Question","name":"Can we offer more Signature Cocktails?","acceptedAnswer":{"@type":"Answer","text":"Yes. A featured menu can combine custom Signature Cocktails with House Featured Cocktails. 513Sips explains how each option affects purchasing, bar placement and service speed before the couple decides."}},
+          {"@type": "Question", "name": "Can you serve a wedding of around 200 guests?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Four 513Sips bartenders served nearly 200 guests at a Cincinnati wedding. We planned multiple bar stations around the venue and adjusted service as guests moved from cocktail hour into the reception."}},
+          {"@type": "Question", "name": "How do you decide how many bartenders a wedding needs?", "acceptedAnswer": {"@type": "Answer", "text": "We look at your guest count, menu, bar locations, service hours and when the bar will be busiest. One wedding near 200 guests used four bartenders across multiple stations. A 115-guest wedding used two bartenders."}},
+          {"@type": "Question", "name": "Can we offer more Signature Cocktails?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. At one Cincinnati wedding, we served six featured cocktails by combining custom Signature Cocktails with house favorites. We help you choose a menu that suits your guests and plan how to serve it."}},
           {"@type":"Question","name":"Can 513Sips handle alcohol shopping and coordinate specialty vendors?","acceptedAnswer":{"@type":"Answer","text":"When included in the quote, 513Sips can plan quantities, shop, stage the alcohol and return eligible unopened product without marking up the alcohol. 513Sips can also coordinate specialty ice through DrinkBigIce, glassware rentals and trusted referrals for non-bar staff."}},
           {"@type":"Question","name":"Will 513Sips work directly with our planner, venue and caterer?","acceptedAnswer":{"@type":"Answer","text":"Yes. 513Sips can confirm venue requirements, access, bar locations and service timing, then coordinate bar-related handoffs with the planner, caterer, rental company and other vendors."}},
           {"@type":"Question","name":"Can our venue receive proof of insurance?","acceptedAnswer":{"@type":"Answer","text":"Yes. 513Sips carries an annual general liability and liquor liability policy, each with limits of $1 million per occurrence and $2 million aggregate. Proof of insurance is available and, when applicable, the venue can be listed after its requirements are confirmed."}}
@@ -193,7 +231,7 @@
           <h2>Designed around you, planned with care.</h2>
           <p class="lead">Before we recommend a cocktail, we learn what you want the bar to feel like. Then we turn that vision into a menu, personalized presentation and service plan that fits your venue, timeline and celebration.</p>
         </div>
-        <div class="collaboration-grid">
+        <div class="collaboration-grid" id="planning-steps" role="group" aria-label="Wedding bar planning steps">
           <article class="collaboration-step">
             <span class="role-label">You</span>
             <h3>Tell us about your wedding</h3>
@@ -225,23 +263,57 @@
             <p>We prepare the quoted details, set the bar, serve from cocktail hour through last call and break down the bar when service ends.</p>
           </article>
         </div>
+        <div class="planning-pagination">
+          <p class="planning-step-count" aria-live="polite">Step 1 of 6</p>
+          <div class="planning-dots" role="group" aria-label="Jump to a planning step">
+            <button type="button" aria-label="Step 1 of 6. Tell us about your wedding" aria-controls="planning-steps"></button>
+            <button type="button" aria-label="Step 2 of 6. Shape your cocktails" aria-controls="planning-steps"></button>
+            <button type="button" aria-label="Step 3 of 6. Plan for your venue" aria-controls="planning-steps"></button>
+            <button type="button" aria-label="Step 4 of 6. Personalize the details" aria-controls="planning-steps"></button>
+            <button type="button" aria-label="Step 5 of 6. Know what to buy" aria-controls="planning-steps"></button>
+            <button type="button" aria-label="Step 6 of 6. Bring it all to life" aria-controls="planning-steps"></button>
+          </div>
+        </div>
 
       </div>
     </section>
 
-    <section class="case-study">
-      <div class="container case-grid">
+    <section id="real-weddings" class="case-study" aria-labelledby="real-weddings-title">
+      <div class="container">
+        <article class="evers-story">
+          <img src="https://res.cloudinary.com/dkfypt2cb/image/upload/c_limit,w_1086,q_auto,f_auto/IMG_3541_2_t0apy2" alt="The 513Sips bar beside a window overlooking the ceremony" width="1086" height="1176" loading="lazy">
+          <div class="evers-details">
+            <p class="eyebrow">A Cincinnati wedding for nearly 200 guests</p>
+            <h2 id="real-weddings-title">Six featured cocktails with a personal touch</h2>
+            <div class="case-copy">
+              <p>For a Cincinnati wedding of nearly 200 guests, our four bartenders served six featured cocktails. During cocktail hour, guests could stop at one bar for beer, wine or seltzer or head to a cocktail station for an Espresso Martini, French 75 or one of the other featured drinks. As guests moved into the reception, the bar setup changed with them.</p>
+              <p>The menu had details made for this wedding, from housemade syrups and citrus garnishes to an Old Fashioned served over monogrammed ice from DrinkBigIce.</p>
+            </div>
+          </div>
+        </article>
+        <p id="evers-gallery-help" class="gallery-help">Swipe or use the arrow keys to browse. Tap the gallery or press Space to pause or resume automatic scrolling.</p>
+        <div id="evers-gallery" class="evers-gallery" role="region" aria-label="Evers wedding photo gallery" aria-describedby="evers-gallery-help" tabindex="0">
+          <img src="https://res.cloudinary.com/dkfypt2cb/image/upload/c_limit,w_490,q_auto,f_auto/IMG_3607_qsu2ys" alt="The bride smiling with a pink spritz" width="490" height="800" loading="lazy"><img src="https://res.cloudinary.com/dkfypt2cb/image/upload/c_limit,w_680,q_auto,f_auto/Image_7_1_pxdger" alt="The white 513Sips bar framed by a brick arch at the wedding venue" width="680" height="782" loading="lazy"><img src="https://res.cloudinary.com/dkfypt2cb/image/upload/c_limit,w_636,q_auto,f_auto/Image_5_1_y4tenw" alt="A 513Sips bartender straining an Espresso Martini into a coupe" width="636" height="800" loading="lazy"><img src="https://res.cloudinary.com/dkfypt2cb/image/upload/c_limit,w_680,q_auto,f_auto/IMG_7763_ivgfid" alt="A bartender holding an E-monogrammed ice cube over an Old Fashioned" width="680" height="795" loading="lazy"><img src="https://res.cloudinary.com/dkfypt2cb/image/upload/c_limit,w_680,q_auto,f_auto/IMG_3586_1_gsqm9v" alt="Two wedding guests raising pink spritzes" width="680" height="774" loading="lazy"><img src="https://res.cloudinary.com/dkfypt2cb/image/upload/c_limit,w_680,q_auto,f_auto/IMG_3487_o2z8uz" alt="The wedding cocktail menu alongside housemade garnishes" width="680" height="699" loading="lazy"><img src="https://res.cloudinary.com/dkfypt2cb/image/upload/c_limit,w_600,q_auto,f_auto/Image_2_1_ujujtw" alt="An Old Fashioned with monogrammed ice and candied citrus" width="600" height="800" loading="lazy"><img src="https://res.cloudinary.com/dkfypt2cb/image/upload/c_limit,w_680,q_auto,f_auto/IMG_7828_lwc4xm" alt="A bartender shaking a cocktail during the reception" width="680" height="735" loading="lazy"><img src="https://res.cloudinary.com/dkfypt2cb/image/upload/c_limit,w_680,q_auto,f_auto/IMG_3571_rji7px" alt="Wedding guests bringing their cocktails together for a toast" width="680" height="773" loading="lazy"><img src="https://res.cloudinary.com/dkfypt2cb/image/upload/c_limit,w_680,q_auto,f_auto/IMG_3499_1_siiuri" alt="Cocktails with citrus and candied garnishes lined up for service" width="680" height="705" loading="lazy"><img src="https://res.cloudinary.com/dkfypt2cb/image/upload/c_limit,w_600,q_auto,f_auto/IMG_3506_ggnmzi" alt="A 513Sips bartender shaking a cocktail beside a blue window" width="600" height="800" loading="lazy"><img src="https://res.cloudinary.com/dkfypt2cb/image/upload/c_limit,w_680,q_auto,f_auto/IMG_3611_wxe4an" alt="Two guests toasting with Espresso Martinis" width="680" height="721" loading="lazy"><img src="https://res.cloudinary.com/dkfypt2cb/image/upload/c_limit,w_360,q_auto,f_auto/IMG_3599_up6k2p" alt="Two guests raising a coupe and an Old Fashioned in a toast" width="360" height="480" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <section class="case-study companion-wedding" aria-labelledby="companion-wedding-title">
+      <div class="container">
+        <div class="story-copy">
+          <p class="eyebrow">Personal service for weddings big and small</p>
+          <h2 id="companion-wedding-title">One signature cocktail, made for the couple</h2>
+          <p>We plan your mobile wedding bar around your guest count, venue and timeline. For this couple, one signature cocktail gave the bar a personal touch from cocktail hour through the reception.</p>
+        </div>
         <div class="photo-grid" role="group" aria-label="Real wedding photography from the 513Sips gallery">
           <img src="https://res.cloudinary.com/dkfypt2cb/image/upload/c_fill,w_850,h_900,g_auto,q_auto,f_webp/8-IMG_7969_tfbb1c" alt="513Sips wedding bar service in Cincinnati" loading="lazy">
           <img src="https://res.cloudinary.com/dkfypt2cb/image/upload/c_fill,w_500,h_420,g_auto,q_auto,f_webp/3-IMG_1705_qs6eoz" alt="Signature wedding cocktail prepared by 513Sips" loading="lazy">
           <img src="https://res.cloudinary.com/dkfypt2cb/image/upload/c_fill,w_500,h_420,g_auto,q_auto,f_webp/1-IMG_1778_qc1pqu" alt="Wedding bar details from a 513Sips event" loading="lazy">
+          <img src="https://res.cloudinary.com/dkfypt2cb/image/upload/c_limit,w_1000,q_auto,f_auto/9-IMG_5228_swgnct" alt="The framed Lemon Doodle signature cocktail sign and wedding bar menu" loading="lazy">
         </div>
-        <div>
-          <p class="eyebrow">A real 513Sips wedding</p>
-          <h2>Made for your wedding. Handled so you can stay in it.</h2>
+        <div class="story-copy">
           <div class="case-copy">
-            <p>A wedding brings more guests, more vendors and more moments that have to line up. The bar has to fit the venue, follow the planner’s timeline, move with dinner service and be ready when a full room arrives at once. We plan those moving pieces before the first pour, then run the bar through last call.</p>
-            <p>At one 513Sips wedding, we served 115 guests with two bartenders across the full five-hour celebration. We had drinks ready for the cocktail-hour rush when everyone arrived at once. The couple’s custom Signature Cocktail became the favorite, and guests kept talking about the custom drink stirrers, custom bar signs, housemade lemon syrup and candied lemon garnish throughout the reception.</p>
+            <p>Two bartenders served 115 guests over five hours, with drinks ready as guests arrived together for cocktail hour. The couple’s signature cocktail, made with housemade lemon syrup and finished with candied lemon, became a guest favorite. Guests were still talking about the drink, the custom stirrers and the personalized bar signs during the reception.</p>
           </div>
           <p class="case-promise">That is the standard for every 513Sips wedding: a bar that feels uniquely yours in every detail and never feels like yours to manage.</p>
           <p class="case-options">This couple chose one Signature Cocktail. We also create larger featured menus and full wedding bars for couples who want more variety.</p>
@@ -257,9 +329,9 @@
           <h2>The questions that matter before you book.</h2>
         </div>
         <div class="faq-list">
-          <details><summary>What is the largest wedding you have booked?</summary><p>Our largest wedding booking to date is for about 200 guests. The plan uses multiple bars and a larger team built around the venue layout, timeline and guest flow instead of forcing the wedding into a standard package.</p></details>
-          <details><summary>How do you decide how many bartenders a wedding needs?</summary><p>We look at more than guest count. Bar locations, menu, service hours and when demand will peak all shape the plan. Our current 200-guest wedding plan uses four bartenders across three cocktail-hour service points and two reception bars. A completed 115-guest wedding ran smoothly with two bartenders.</p></details>
-          <details><summary>Can we offer more Signature Cocktails?</summary><p>Yes. For our current 200-guest wedding, we created a four-cocktail option and a six-cocktail option by pairing custom Signature Cocktails with faster House Featured Cocktails that share ingredients and prep. We walk you through how more choices affect purchasing, bar placement and speed, then help you choose the menu that fits your celebration.</p></details>
+          <details><summary>Can you serve a wedding of around 200 guests?</summary><p>Yes. Four 513Sips bartenders served nearly 200 guests at a Cincinnati wedding. We planned multiple bar stations around the venue and adjusted service as guests moved from cocktail hour into the reception.</p></details>
+          <details><summary>How do you decide how many bartenders a wedding needs?</summary><p>We look at your guest count, menu, bar locations, service hours and when the bar will be busiest. One wedding near 200 guests used four bartenders across multiple stations. A 115-guest wedding used two bartenders.</p></details>
+          <details><summary>Can we offer more Signature Cocktails?</summary><p>Yes. At one Cincinnati wedding, we served six featured cocktails by combining custom Signature Cocktails with house favorites. We help you choose a menu that suits your guests and plan how to serve it.</p></details>
           <details><summary>Can you handle alcohol shopping and coordinate specialty vendors?</summary><p>Yes, when those services are included in your quote. 513Sips can build the quantity plan, shop, stage the alcohol for service and return eligible unopened product. You own the alcohol and pay no markup on it. You see every receipt, and any money left in the prepaid budget comes back to you after shopping and returns are complete. We can also coordinate specialty ice through our partner DrinkBigIce, arrange glassware rentals and connect you with a trusted catering referral for non-bar staff.</p></details>
           <details><summary>Will you work directly with our planner, venue and caterer?</summary><p>Yes. We can confirm venue requirements, access, bar locations and service timing, then coordinate the bar-related handoffs with your planner, caterer, rental company and other vendors. You should not have to carry those details from one vendor to the next on your wedding day.</p></details>
           <details><summary>Can our venue receive proof of insurance?</summary><p>Yes. 513Sips carries an annual general liability and liquor liability policy, each with limits of $1 million per occurrence and $2 million aggregate. We can provide proof of insurance and, when applicable, list the venue after its requirements are confirmed.</p></details>
@@ -283,5 +355,92 @@
       }, { threshold: 0.05 }).observe(hero);
     }
   </script>
+
+<script>
+(() => {
+  const gallery = document.querySelector('#evers-gallery');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let playing = !reduceMotion.matches;
+  let visible = false;
+  function advance() {
+    const image = gallery.firstElementChild;
+    const gap = parseFloat(getComputedStyle(gallery).columnGap);
+    const step = image.getBoundingClientRect().width + gap;
+    const atEnd = gallery.scrollLeft + gallery.clientWidth >= gallery.scrollWidth - 3;
+    if (atEnd) {
+      gallery.scrollTo({ left: 0, behavior: 'instant' });
+    } else {
+      gallery.scrollBy({ left: step, behavior: 'smooth' });
+    }
+  }
+  const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }, { threshold: .5 });
+  observer.observe(gallery);
+  reduceMotion.addEventListener('change', () => { playing = !reduceMotion.matches; });
+  gallery.addEventListener('click', () => { playing = !playing && !reduceMotion.matches; });
+  gallery.addEventListener('keydown', (event) => {
+    if (event.key === ' ') {
+      event.preventDefault();
+      playing = !playing && !reduceMotion.matches;
+    }
+  });
+  window.setInterval(() => {
+    if (playing && visible && !document.hidden && !gallery.matches(':hover, :focus-within')) advance();
+  }, 4500);
+})();
+</script>
+
+<script>
+(() => {
+  const track = document.querySelector('#planning-steps');
+  const pagination = document.querySelector('.planning-pagination');
+  const steps = Array.from(track.children);
+  const dots = Array.from(pagination.querySelectorAll('button'));
+  const count = pagination.querySelector('.planning-step-count');
+  const mobile = window.matchMedia('(max-width:620px)');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let active = -1;
+  let frame = null;
+
+  function updateCurrentStep() {
+    frame = null;
+    if (!mobile.matches) return;
+    const start = track.getBoundingClientRect().left;
+    let closest = 0;
+    let distance = Infinity;
+    steps.forEach((step, index) => {
+      const offset = Math.abs(step.getBoundingClientRect().left - start);
+      if (offset < distance) {
+        distance = offset;
+        closest = index;
+      }
+    });
+    if (closest === active) return;
+    active = closest;
+    count.textContent = `Step ${active + 1} of ${steps.length}`;
+    dots.forEach((dot, index) => {
+      if (index === active) dot.setAttribute('aria-current', 'step');
+      else dot.removeAttribute('aria-current');
+    });
+  }
+
+  function refreshLayout() {
+    if (mobile.matches) track.setAttribute('tabindex', '0');
+    else track.removeAttribute('tabindex');
+    updateCurrentStep();
+  }
+
+  track.addEventListener('scroll', () => {
+    if (frame === null) frame = requestAnimationFrame(updateCurrentStep);
+  }, { passive: true });
+  dots.forEach((dot, index) => dot.addEventListener('click', () => {
+    const left = track.scrollLeft + steps[index].getBoundingClientRect().left - track.getBoundingClientRect().left;
+    track.scrollTo({ left, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+  }));
+  mobile.addEventListener('change', refreshLayout);
+  track.classList.add('is-swipeable');
+  pagination.classList.add('is-ready');
+  refreshLayout();
+})();
+</script>
 </body>
 </html>
