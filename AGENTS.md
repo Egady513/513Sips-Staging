@@ -46,19 +46,17 @@ the rules allow. The point is that the next agent can see who did what.
 Branch as `codex/<slug>` or `claude/<slug>`. Never commit to `main` without a
 staging review first. Two agents on `main` at once is how this breaks.
 
-## Rule 3 — The QA gate runs in Claude Code, whoever built it
+## Rule 3 — Codex or Claude Code can run the QA gate
 
-Eddie's QA gates (`stop-slop`, `513sips-qa`, `penn-state-qa`, `513sips-design-qa`)
-are Claude Code skills with live-site tooling: they load the deployed page, check
-for 500s and console errors, and verify payment chains. That verification is not
-portable to a checklist.
+Either Codex or Claude Code may verify a release. Apply the relevant brand and QA
+criteria before publishing public pages, client-facing copy, payment or registration
+flows, or brand and print assets.
 
-**So: Codex may build, but anything client-facing gets gated in Claude Code before
-it ships.** Codex agents may self-check against the criteria below, and that is
-useful, but it does not replace the gate.
-
-Gate required for: anything on a public page, any client-facing copy, any payment
-or registration flow, any brand or print asset.
+For website changes, check the affected pages on staging at desktop and mobile
+widths. Verify that pages and assets load, review browser console errors and test
+affected links and interactions. For changes that touch registration or payment,
+verify the relevant flow through its safe test path. Record the evidence and
+resolve failures before merging to production.
 
 ---
 
@@ -111,8 +109,9 @@ Fonts: Cormorant Garamond (headings), Montserrat (body).
 - `nav.js` is the single source of truth for nav across all pages.
 
 **Because push equals deploy, `main` is production.** Branch, review, then merge.
-Claude Code sequence is `513sips-brand` then `513sips-qa` then `513sips-deploy`,
-always in that order. Codex must hand off to Claude Code for the QA step.
+Apply brand guidelines, run the QA checks above on staging, then follow the deploy
+workflow. Either Codex or Claude Code may run these checks. Production releases
+still require Eddie's approval.
 
 ---
 
